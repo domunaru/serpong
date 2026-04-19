@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rumah Santap Rumah Kayu Summercon Gading Serpong</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #D35400;
+            --primary-dark: #A04000;
+            --secondary: #2C3E50;
+            --accent: #E67E22;
+            --light: #FDF6EC;
+            --dark: #1A1A1A;
+            --text: #333333;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .brand {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--secondary);
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .mobile-menu span {
+            width: 25px;
+            height: 3px;
+            background: var(--primary);
+            transition: all 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(0,0,0,0.6), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(211,84,0,0.1) 0%, transparent 70%);
+            animation: pulse 15s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 2rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            opacity: 0;
+            animation: fadeInUp 1s forwards 0.5s;
+            color: var(--accent);
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            opacity: 0;
+            animation: fadeInUp 1s forwards 0.7s;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-desc {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeInUp 1s forwards 0.9s;
+            font-weight: 300;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+            opacity: 0;
+            animation: fadeInUp 1s forwards 1.1s;
+            border: 2px solid var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(211,84,0,0.3);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-20px); }
+            60% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-tag {
+            color: var(--primary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.9rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--primary);
+        }
+
+        .section-desc {
+            color: #666;
+            max-width: 600px;
+            margin: 1.5rem auto 0;
+            line-height: 1.8;
+        }
+
+        /* About Section */
+        .about {
+            background: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 300px;
+            height: 300px;
+            background: url('https://www.transparenttextures.com/patterns/wood-pattern.png');
+            opacity: 0.05;
+            border-radius: 50%;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-content h3 {
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-content p {
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 1.5rem;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(211,84,0,0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        /* Menu Section */
+        .menu {
+            background: var(--light);
+        }
+
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .menu-tab {
+            padding: 0.8rem 2rem;
+            background: white;
+            border: 2px solid transparent;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--secondary);
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .menu-tab.active, .menu-tab:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 5px 20px rgba(211,84,0,0.3);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--primary);
+            transform: scaleY(0);
+            transition: transform 0.3s;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .menu-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.5rem;
+            border-bottom: 2px dotted #eee;
+            padding-bottom: 0.5rem;
+        }
+
+        .menu-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        .menu-price {
+            font-size: 1.2rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .menu-desc {
+            color: #777;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        .menu-note {
+            text-align: center;
+            margin-top: 2rem;
+            padding: 1rem;
+            background: rgba(211,84,0,0.1);
+            border-radius: 10px;
+            color: var(--primary-dark);
+            font-weight: 500;
+        }
+
+        /* Location Section */
+        .location {
+            background: white;
+        }
+
+        .location-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .location-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .info-card {
+            display: flex;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background: var(--light);
+            border-radius: 15px;
+            transition: all 0.3s;
+        }
+
+        .info-card:hover {
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transform: translateX(10px);
+        }
+
+        .info-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .info-content h4 {
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .info-content p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .map-container {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            height: 100%;
+            min-height: 400px;
+            background: #eee;
+            position: relative;
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f5f5f5, #e0e0e0);
+            color: #999;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .map-placeholder:hover {
+            background: linear-gradient(135deg, #eee, #ddd);
+        }
+
+        .map-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        /* Gallery Section */
+        .gallery {
+            background: var(--light);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            height: 300px;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            display: flex;
+            align-items: flex-end;
+            padding: 2rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-title {
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary);
+            color: white;
+            padding: 4rem 2rem 1rem;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .footer-desc {
+            line-height: 1.8;
+            color: #aaa;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-links h4 {
+            color: white;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: flex;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .about-grid, .location-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">RK</div>
+                <span>Rumah Kayu</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#about">Tentang</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#gallery">Galeri</a></li>
+                <li><a href="#location">Lokasi</a></li>
+            </ul>
+            <div class="mobile-menu" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="hero-subtitle">Rumah Santap</p>
+            <h1 class="hero-title">Rumah Kayu<br>Summercon Gading Serpong</h1>
+            <p class="hero-desc">Nikmati sensasi makan seafood segar dengan cita rasa autentik dalam suasana kayu yang hangat dan nyaman</p>
+            <a href="#menu" class="btn-primary">Lihat Menu</a>
+        </div>
+        <div class="scroll-indicator">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                <path d="M7 13l5 5 5-5M7 6l5 5 5-5"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-grid">
+            <div class="about-image fade-in">
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80" alt="Interior Rumah Kayu">
+            </div>
+            <div class="about-content fade-in">
+                <span class="section-tag">Tentang Kami</span>
+                <h3>Pengalaman Kuliner Seafood Terbaik</h3>
+                <p>Rumah Santap Rumah Kayu hadir dengan konsep unik yang menggabungkan suasana rumah kayu tradisional dengan sajian seafood segar berkualitas premium. Kami menyajikan berbagai olahan kepiting, kerang, dan udang dengan bumbu khas Nusantara.</p>
+                <p>Setiap hidangan dimasak dengan penuh perhatian menggunakan bahan-bahan segar pilihan untuk memastikan pengalaman bersantap yang tak terlupakan bagi Anda dan keluarga.</p>
+                
+                <div class="features">
+                    <div class="feature-item">
+                        <div class="feature-icon">🦀</div>
+                        <div>
+                            <h4>Seafood Segar</h4>
+                            <p>Bahan berkualitas premium setiap hari</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">👨‍🍳</div>
+                        <div>
+                            <h4>Koki Berpengalaman</h4>
+                            <p>Olahan autentik dengan cita rasa terbaik</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🏠</div>
+                        <div>
+                            <h4>Suasana Nyaman</h4>
+                            <p>Desain rumah kayu yang hangat</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">⭐</div>
+                        <div>
+                            <h4>Pelayanan Prima</h4>
+                            <p>Staff ramah dan profesional</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu" id="menu">
+        <div class="section-header fade-in">
+            <span class="section-tag">Menu Kami</span>
+            <h2 class="section-title">Menu Seafood</h2>
+            <p class="section-desc">Pilihan hidangan laut segar dengan berbagai varian bumbu dan cara pengolahan sesuai selera Anda</p>
+        </div>
+
+        <div class="menu-tabs fade-in">
+            <button class="menu-tab active" onclick="filterMenu('all')">Semua</button>
+            <button class="menu-tab" onclick="filterMenu('kepiting')">Kepiting & Kerang</button>
+            <button class="menu-tab" onclick="filterMenu('udang')">Udang</button>
+        </div>
+
+        <div class="menu-grid" id="menuGrid">
+            <!-- Kepiting -->
+            <div class="menu-card fade-in" data-category="kepiting">
+                <div class="menu-header">
+                    <span class="menu-name">Kepiting Medium</span>
+                    <span class="menu-price">Rp 240.000</span>
+                </div>
+                <p class="menu-desc">Medium Size Crab - Kepiting ukuran sedang segar</p>
+            </div>
+
+            <div class="menu-card fade-in" data-category="kepiting">
+                <div class="menu-header">
+                    <span class="menu-name">Kepiting Large</span>
+                    <span class="menu-price">Rp 288.000</span>
+                </div>
+                <p class="menu-desc">Large Size Crab - Kepiting ukuran besar segar</p>
+            </div>
+
+            <div class="menu-card fade-in" data-category="kepiting">
+                <div class="menu-header">
+                    <span class="menu-name">Kepiting Soka Goreng Tepung</span>
+                    <span class="menu-price">Rp 135.000</span>
+                </div>
+                <p class="menu-desc">Soka's Deep Fried - Kepiting soka goreng tepung renyah</p>
+            </div>
+
+            <div class="menu-card fade-in" data-category="kepiting">
+                <div class="menu-header">
+                    <span class="menu-name">Kepiting Soka Saus</span>
+                    <span class="menu-price">Rp 158.000</span>
+                </div>
+                <p class="menu-desc">Soka's Crab With Sauce - Pilihan saus: Lada Hitam / Padang / Telur Asin (Black Pepper / Padang / Salted Egg Yolk)</p>
+            </div>
+
+            <div class="menu-card fade-in" data-category="kepiting">
+                <div class="menu-header">
+                    <span class="menu-name">Kepiting Soka Saus Special</span>
+                    <span class="menu-price">Rp 150.000</span>
+                </div>
+                <p class="menu-desc">Soka's Crab With Sauce - Pilihan saus: Asam Manis / Saus Tiram / Goreng Pedas (Sweet And Sour / Oyster Sauce / Fried Spicy)</p>
+            </div>
+
+            <div class="menu-card fade-in" data-category="kepiting">
+                <div class="menu-header">
+                    <span class="menu-name">Kerang Hijau Rebus</span>
+                    <span class="menu-price">Rp 40.000</span>
+                </div>
+                <p class="menu-desc">Steamed Green Mussels - Kerang hijau segar rebus</p>
+            </div>
+
+            <div class="menu-card fade-in" data-category="kepiting">
+                <div class="menu-header">
+                    <span class="menu-name">Kerang Hijau Saus Padang</span>
+                    <span class="menu-price">Rp 55.000</span>
+                </div>
+                <p class="menu-desc">Green Mussels Cooked With Padang Spices - Bumbu Padang khas</p>
+            </div>
+
+            <div class="menu-card fade-in" data-category="kepiting">
+                <div class="menu-header">
+                    <span class="menu-name">Kerang Hijau Sambal Pete</span>
+                    <span class="menu-price">Rp 55.000</span>
+                </div>
+                <p class="menu-desc">Green Mussels Cooked With Bitter Bean Sambal - Sambal pedas dengan pete</p>
+            </div>
+
+            <div class="menu-card fade-in" data-category="kepiting">
+                <div class="menu-header">
+                    <span class="menu-name">Kerang Bambu Saus</span>
+                    <span class="menu-price">Rp 55.000</span>
+                </div>
+                <p class="menu-desc">Bamboo Shells - Kerang bambu dengan saus pilihan</p>
+            </div>
+
+            <div class="menu-card fade-in" data-category="kepiting">
+                <div class="menu-header">
+                    <span class="menu-name">Kerang Bambu Rebus</span>
+                    <span class="menu-price">Rp 40.000</span>
+                </div>
+                <p class="menu-desc">Bamboo Shells Boiled - Kerang bambu segar rebus</p>
+            </div>
+
+            <!-- Udang -->
+            <div class="menu-card fade-in" data-category="udang">
+                <div class="menu-header">
+                    <span class="menu-name">Udang Bakar Rumah Kayu</span>
+                    <span class="menu-price">Rp 78.000</span>
+                </div>
+                <p class="menu-desc">Rumah Kayu Grilled Shrimp - Udang bakar bumbu khas Rumah Kayu</p>
+            </div>
+
+            <div class="menu-card fade-in" data-category="udang">
+                <div class="menu-header">
+                    <span class="menu-name">Udang Saus Rujak</span>
+                    <span class="menu-price">Rp 78.000</span>
+                </div>
+                <p class="menu-desc">Stir Fried Shrimp With Rujak Sauce - Saus rujak pedas manis</p>
+            </div>
+
+            <div class="menu-card fade-in" data-category="udang">
+                <div class="menu-header">
+                    <span class="menu-name">Udang Mayonnaise</span>
+                    <span class="menu-price">Rp 75.000</span>
+                </div>
+                <p class="menu-desc">Fried Shrimp With Mayonnaise - Udang goreng saus mayonnaise</p>
+            </div>
+
+            <div class="menu-card fade-in" data-category="udang">
+                <div class="menu-header">
+                    <span class="menu-name">Udang Galah Bakar Rumah Kayu</span>
+                    <span class="menu-price">Rp 228.000</span>
+                </div>
+                <p class="menu-desc">Rumah Kayu Grilled Galah Shrimp - Udang galah bakar spesial</p>
+            </div>
+
+            <div class="menu-card fade-in" data-category="udang">
+                <div class="menu-header">
+                    <span class="menu-name">Udang Galah Bakar Dabu-dabu</span>
+                    <span class="menu-price">Rp 248.000</span>
+                </div>
+                <p class="menu-desc">Grilled Galah Shrimp With Dabu-dabu Sauce - Sambal dabu-dabu khas Manado</p>
+            </div>
+
+            <div class="menu-card fade-in" data-category="udang">
+                <div class="menu-header">
+                    <span class="menu-name">Udang Special Rumah Kayu</span>
+                    <span class="menu-price">Rp 95.000</span>
+                </div>
+                <p class="menu-desc">Rumah Kayu Special Grilled Shrimp - Udang bakar spesial bumbu rahasia</p>
+            </div>
+
+            <div class="menu-card fade-in" data-category="udang">
+                <div class="menu-header">
+                    <span class="menu-name">Udang Telur Asin</span>
+                    <span class="menu-price">Rp 78.000</span>
+                </div>
+                <p class="menu-desc">Stir Fried Shrimp With Salted Egg Yolk Sauce - Udang goreng saus telur asin</p>
+            </div>
+
+            <div class="menu-card fade-in" data-category="udang">
+                <div class="menu-header">
+                    <span class="menu-name">Udang Saus Tiram</span>
+                    <span class="menu-price">Rp 70.000</span>
+                </div>
+                <p class="menu-desc">Stir Fried Shrimp With Oyster Sauce - Udang tumis saus tiram</p>
+            </div>
+
+            <div class="menu-card fade-in" data-category="udang">
+                <div class="menu-header">
+                    <span class="menu-name">Udang Goreng Kering</span>
+                    <span class="menu-price">Rp 70.000</span>
+                </div>
+                <p class="menu-desc">Deep Fried Crispy Shrimp - Udang goreng kering renyah</p>
+            </div>
+
+            <div class="menu-card fade-in" data-category="udang">
+                <div class="menu-header">
+                    <span class="menu-name">Lumpia Udang Goreng</span>
+                    <span class="menu-price">Rp 52.000</span>
+                </div>
+                <p class="menu-desc">Shrimp Spring Roll - Lumpia isi udang goreng renyah</p>
+            </div>
+
+            <div class="menu-card fade-in" data-category="udang">
+                <div class="menu-header">
+                    <span class="menu-name">Udang Saus Lemon</span>
+                    <span class="menu-price">Rp 75.000</span>
+                </div>
+                <p class="menu-desc">Stir Fried Shrimp With Lemon Sauce - Udang saus lemon segar</p>
+            </div>
+        </div>
+
+        <div class="menu-note fade-in">
+            <strong>Harga dalam ribuan Rupiah (Rp x 1000) + 10% PB1</strong>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <div class="section-header fade-in">
+            <span class="section-tag">Galeri</span>
+            <h2 class="section-title">Suasana & Hidangan</h2>
+            <p class="section-desc">Lihat kehangatan suasana dan kelezatan hidangan kami</p>
+        </div>
+
+        <div class="gallery-grid">
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600&q=80" alt="Suasana Restoran">
+                <div class="gallery-overlay">
+                    <h3 class="gallery-title">Suasana Hangat</h3>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1534939561126-855b8675edd7?w=600&q=80" alt="Kepiting Saus">
+                <div class="gallery-overlay">
+                    <h3 class="gallery-title">Kepiting Saus Special</h3>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?w=600&q=80" alt="Udang Bakar">
+                <div class="gallery-overlay">
+                    <h3 class="gallery-title">Udang Bakar</h3>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=600&q=80" alt="Interior Kayu">
+                <div class="gallery-overlay">
+                    <h3 class="gallery-title">Interior Rumah Kayu</h3>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1551248429-40975aa4de74?w=600&q=80" alt="Kerang Hijau">
+                <div class="gallery-overlay">
+                    <h3 class="gallery-title">Kerang Saus Padang</h3>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&q=80" alt="Area Makan">
+                <div class="gallery-overlay">
+                    <h3 class="gallery-title">Area Bersantap</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section class="location" id="location">
+        <div class="section-header fade-in">
+            <span class="section-tag">Kunjungi Kami</span>
+            <h2 class="section-title">Lokasi</h2>
+            <p class="section-desc">Mudah dijangkau dengan suasana yang nyaman untuk keluarga</p>
+        </div>
+
+        <div class="location-grid">
+            <div class="location-info fade-in">
+                <div class="info-card">
+                    <div class="info-icon">📍</div>
+                    <div class="info-content">
+                        <h4>Alamat</h4>
+                        <p>QJ6Q+93 Pakulonan Barat<br>Kabupaten Tangerang, Banten<br>Summercon Gading Serpong</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">🕐</div>
+                    <div class="info-content">
+                        <h4>Jam Operasional</h4>
+                        <p>Setiap Hari<br>10:00 - 22:00 WIB</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">📞</div>
+                    <div class="info-content">
+                        <h4>Reservasi</h4>
+                        <p>Hubungi kami untuk reservasi<br>meja dan acara spesial</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">🚗</div>
+                    <div class="info-content">
+                        <h4>Akses Mudah</h4>
+                        <p>Area parkir luas tersedia<br>Akses dari Gading Serpong</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="map-container fade-in">
+                <a href="https://www.google.com/maps/search/?api=1&query=QJ6Q%2B93+Pakulonan+Barat+Tangerang" target="_blank" class="map-placeholder">
+                    <div class="map-icon">🗺️</div>
+                    <h3 style="color: var(--secondary); margin-bottom: 0.5rem;">Buka di Google Maps</h3>
+                    <p style="color: #666;">QJ6Q+93 Pakulonan Barat, Kabupaten Tangerang</p>
+                    <p style="margin-top: 1rem; color: var(--primary); font-weight: 600;">Klik untuk navigasi →</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <div class="footer-brand">Rumah Kayu</div>
+                <p class="footer-desc">Rumah Santap Rumah Kayu Summercon Gading Serpong menghadirkan pengalaman kuliner seafood terbaik dengan suasana rumah kayu yang hangat dan nyaman untuk keluarga Anda.</p>
+                <div class="social-links">
+                    <a href="#" title="Instagram">IG</a>
+                    <a href="#" title="Facebook">FB</a>
+                    <a href="#" title="WhatsApp">WA</a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Menu</h4>
+                <ul>
+                    <li><a href="#menu">Kepiting & Kerang</a></li>
+                    <li><a href="#menu">Udang</a></li>
+                    <li><a href="#menu">Paket Hemat</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Tautan</h4>
+                <ul>
+                    <li><a href="#about">Tentang Kami</a></li>
+                    <li><a href="#gallery">Galeri</a></li>
+                    <li><a href="#location">Lokasi</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Kontak</h4>
+                <ul>
+                    <li>Summercon Gading Serpong</li>
+                    <li>Pakulonan Barat</li>
+                    <li>Kab. Tangerang, Banten</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p> Rumah Santap Rumah Kayu Summercon Gading Serpong. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.style.padding = '0.5rem 0';
+                navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
+            } else {
+                navbar.style.padding = '1rem 0';
+                navbar.style.boxShadow = '0 2px 10px rgba(0,0,0,0.05)';
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Menu filter
+        function filterMenu(category) {
+            const cards = document.querySelectorAll('.menu-card');
+            const tabs = document.querySelectorAll('.menu-tab');
+            
+            tabs.forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'block';
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 50);
+                } else {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        card.style.display = 'none';
+                    }, 300);
+                }
+            });
+        }
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Mobile menu toggle
+        function toggleMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            navLinks.style.position = 'absolute';
+            navLinks.style.top = '100%';
+            navLinks.style.left = '0';
+            navLinks.style.right = '0';
+            navLinks.style.background = 'white';
+            navLinks.style.flexDirection = 'column';
+            navLinks.style.padding = '2rem';
+            navLinks.style.boxShadow = '0 10px 20px rgba(0,0,0,0.1)';
+        }
+    </script>
+</body>
+</html>
